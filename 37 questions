@@ -1,1 +1,529 @@
+Q1>> Reverse an array.
+public class Main {
+    public static void main(String[] args) {
 
+        int[] arr = {1, 2, 3, 4, 5};
+
+        int left = 0;
+        int right = arr.length - 1;
+
+        while (left < right) {
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+
+            left++;
+            right--;
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+
+Q2>> maximum and minimum in an array.
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {4, 2, 8, 1, 6};
+
+        int max = arr[0];
+        int min = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+        }
+
+        System.out.println("Maximum = " + max);
+        System.out.println("Minimum = " + min);
+    }
+}
+
+
+Q3>>  kth max and min element of an array.
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {7, 10, 4, 3, 20, 15};
+        int k = 3;
+
+        Arrays.sort(arr);
+
+        int min = arr[k - 1];
+        int max = arr[arr.length - k];
+
+        System.out.println("Kth Minimum = " + min);
+        System.out.println("Kth Maximum = " + max);
+    }
+}
+
+
+Q4>> Given an array which consist of only 0,1and 2 .sort the array eithout using any sorting algo .
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {2, 0, 2, 1, 1, 0};
+
+        int low = 0;
+        int mid = 0;
+        int high = arr.length - 1;
+
+        while (mid <= high) {
+
+            if (arr[mid] == 0) {
+                int temp = arr[low];
+                arr[low] = arr[mid];
+                arr[mid] = temp;
+
+                low++;
+                mid++;
+            }
+
+            else if (arr[mid] == 1) {
+                mid++;
+            }
+
+            else { // arr[mid] == 2
+                int temp = arr[mid];
+                arr[mid] = arr[high];
+                arr[high] = temp;
+
+                high--;
+            }
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+
+ Q5>> Move all the negative element to the one side of the array.
+  public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {1, -2, 3, -4, 5, -6};
+
+        int left = 0;
+        int right = arr.length - 1;
+
+        while (left <= right) {
+
+            if (arr[left] < 0) {
+                left++;
+            }
+
+            else if (arr[right] >= 0) {
+                right--;
+            }
+
+            else {
+                int temp = arr[left];
+                arr[left] = arr[right];
+                arr[right] = temp;
+
+                left++;
+                right--;
+            }
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+
+Q6>> UNion and Intersection of two sorted arrays.
+Union-->
+public class Main {
+    public static void main(String[] args) {
+
+        int[] a = {1, 2, 3, 4, 5};
+        int[] b = {2, 3, 5, 6};
+
+        int i = 0;
+        int j = 0;
+
+        while (i < a.length && j < b.length) {
+
+            if (a[i] < b[j]) {
+                System.out.print(a[i] + " ");
+                i++;
+            }
+
+            else if (b[j] < a[i]) {
+                System.out.print(b[j] + " ");
+                j++;
+            }
+
+            else {
+                System.out.print(a[i] + " ");
+                i++;
+                j++;
+            }
+        }
+
+        while (i < a.length) {
+            System.out.print(a[i] + " ");
+            i++;
+        }
+
+        while (j < b.length) {
+            System.out.print(b[j] + " ");
+            j++;
+        }
+    }
+}
+
+Intersection-->public class Main {
+    public static void main(String[] args) {
+
+        int[] a = {1, 2, 3, 4, 5};
+        int[] b = {2, 3, 5, 6};
+
+        int i = 0;
+        int j = 0;
+
+        while (i < a.length && j < b.length) {
+
+            if (a[i] < b[j]) {
+                i++;
+            }
+
+            else if (b[j] < a[i]) {
+                j++;
+            }
+
+            else {
+                System.out.print(a[i] + " ");
+                i++;
+                j++;
+            }
+        }
+    }
+}
+
+
+Q7>> cyclically rotate an array by one .
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3, 4, 5};
+
+        int last = arr[arr.length - 1];
+
+        for (int i = arr.length - 1; i > 0; i--) {
+            arr[i] = arr[i - 1];
+        }
+
+        arr[0] = last;
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+
+Q8>> find largest sum contiguous subarray .
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+
+        int sum = 0;
+        int max = arr[0];
+
+        for (int i = 0; i < arr.length; i++) {
+
+            sum = sum + arr[i];
+
+            if (sum > max) {
+                max = sum;
+            }
+
+            if (sum < 0) {
+                sum = 0;
+            }
+        }
+
+        System.out.println("Maximum sum = " + max);
+    }
+}
+
+
+Q9>> Minimise the maximum differece between heights.
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {1, 5, 8, 10};
+        int k = 2;
+
+        Arrays.sort(arr);
+
+        int n = arr.length;
+
+        int ans = arr[n - 1] - arr[0];
+
+        for (int i = 0; i < n - 1; i++) {
+
+            int min = Math.min(arr[0] + k, arr[i + 1] - k);
+            int max = Math.max(arr[i] + k, arr[n - 1] - k);
+
+            if (arr[i + 1] - k < 0) {
+                continue;
+            }
+
+            ans = Math.min(ans, max - min);
+        }
+
+        System.out.println(ans);
+    }
+}
+
+
+Q10>>find duplicate in an array of N+1 integers.
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {1, 3, 4, 2, 2};
+
+        for (int i = 0; i < arr.length; i++) {
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (arr[i] == arr[j]) {
+                    System.out.println("Duplicate = " + arr[i]);
+                    return;
+                }
+            }
+        }
+    }
+}
+
+Q11>>Merge two sorted array without taking an extra space.
+public class Main {
+    public static void main(String[] args) {
+
+        int[] a = {1, 4, 7, 8};
+        int[] b = {2, 3, 6, 9};
+
+        int i = 0;
+        int j = 0;
+
+        while (i < a.length && j < b.length) {
+
+            if (a[i] <= b[j]) {
+                i++;
+            } 
+            else {
+                // Swap a[i] and b[j]
+                int temp = a[i];
+                a[i] = b[j];
+                b[j] = temp;
+
+                i++;
+            }
+
+            // Keep b sorted
+            for (int k = 0; k < b.length - 1; k++) {
+                if (b[k] > b[k + 1]) {
+                    int temp = b[k];
+                    b[k] = b[k + 1];
+                    b[k + 1] = temp;
+                }
+            }
+        }
+
+        System.out.print("A: ");
+        for (int x : a) {
+            System.out.print(x + " ");
+        }
+
+        System.out.print("\nB: ");
+        for (int x : b) {
+            System.out.print(x + " ");
+        }
+    }
+}
+
+Q12>> Kaden's algo.
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+
+        int sum = 0;
+        int max = arr[0];
+
+        for (int i = 0; i < arr.length; i++) {
+
+            sum = sum + arr[i];
+
+            if (sum > max) {
+                max = sum;
+            }
+
+            if (sum < 0) {
+                sum = 0;
+            }
+        }
+
+        System.out.println(max);
+    }
+}
+
+
+Q13>> Merge Intervals.
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+
+        int[][] arr = {
+            {1, 3},
+            {2, 6},
+            {8, 10},
+            {9, 12}
+        };
+
+        // Sort according to starting time
+        Arrays.sort(arr, (a, b) -> a[0] - b[0]);
+
+        int start = arr[0][0];
+        int end = arr[0][1];
+
+        for (int i = 1; i < arr.length; i++) {
+
+            if (arr[i][0] <= end) {
+                // Overlapping
+                end = Math.max(end, arr[i][1]);
+            } 
+            else {
+                // No overlap
+                System.out.println("[" + start + "," + end + "]");
+
+                start = arr[i][0];
+                end = arr[i][1];
+            }
+        }
+
+        // Print the last interval
+        System.out.println("[" + start + "," + end + "]");
+    }
+}
+
+
+Q14>> Next Permutation.
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3};
+
+        int n = arr.length;
+
+        // Step 1: Find the first decreasing element from right
+        int i = n - 2;
+
+        while (i >= 0 && arr[i] >= arr[i + 1]) {
+            i--;
+        }
+
+        // Step 2: Find element just greater than arr[i]
+        if (i >= 0) {
+            int j = n - 1;
+
+            while (arr[j] <= arr[i]) {
+                j--;
+            }
+
+            // Swap
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+
+        // Step 3: Reverse the remaining part
+        int left = i + 1;
+        int right = n - 1;
+
+        while (left < right) {
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+
+            left++;
+            right--;
+        }
+
+        // Print
+        for (int x : arr) {
+            System.out.print(x + " ");
+        }
+    }
+}
+
+
+Q15>> Count Inversion.
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {2, 4, 1, 3, 5};
+
+        int count = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (arr[i] > arr[j]) {
+                    count++;
+                }
+            }
+        }
+
+        System.out.println("Inversions = " + count);
+    }
+}
+
+
+Q15>> Best time to buy and sell stock.
+public class Main {
+    public static void main(String[] args) {
+
+        int[] prices = {7, 1, 5, 3, 6, 4};
+
+        int minPrice = prices[0];
+        int maxProfit = 0;
+
+        for (int i = 1; i < prices.length; i++) {
+
+            if (prices[i] < minPrice) {
+                minPrice = prices[i];
+            }
+
+            int profit = prices[i] - minPrice;
+
+            if (profit > maxProfit) {
+                maxProfit = profit;
+            }
+        }
+
+        System.out.println("Maximum Profit = " + maxProfit);
+    }
+}
